@@ -1,16 +1,18 @@
 # brookebanning.com
 
-Static recreation of Brooke Banning's portfolio site (formerly Squarespace).
+Brooke Banning's portfolio site. This `redesign` branch is a clean, simple
+rebuild with the same content/assets; the 1:1 Squarespace recreation is
+preserved on the `squarespace-match` branch (and currently on `main`/live).
 Plain HTML/CSS/JS, no build step. Hosted free on GitHub Pages.
 
 ## Pages
 
-- `index.html` — homepage slideshow (Film / Web / Theatre)
+- `index.html` — homepage (Film / Web / Theatre cards)
 - `film/index.html`, `web/index.html`, `theatre/index.html` — galleries
 - `info-contact/index.html` — bio + contact/newsletter forms
 - `images/` — all site images (downloaded from Squarespace, Dec 2026), plain .jpg/.png files.
 
-- `style.css`, `main.js` — shared styling and slideshow/menu behaviour
+- `style.css`, `main.js` — one stylesheet (system fonts), JS only for video facades
 
 ## Editing
 

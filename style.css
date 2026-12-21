@@ -1,125 +1,53 @@
-/* Brooke Banning recreation — values measured from original Squarespace site
-   (computed styles + screenshots, Dec 21 2026). DIN Condensed -> Oswald 400. */
-:root{
-  --cyan-bg:rgba(41,219,255,.71);      /* body / main background */
-  --teal:rgb(0,207,214);               /* gallery + caption overlay */
-  --pale:#75ecf0;                      /* active index-nav word */
-  --ink:#333;                          /* headings / site title */
-  --body-text:#555353;                 /* Open Sans body copy */
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Open Sans","Helvetica Neue",Arial,sans-serif;font-weight:600;
-     color:var(--body-text);background:var(--cyan-bg);line-height:1.9;font-size:16px}
-a{color:inherit}
-h1,h2,.condensed,header a,.index-nav a,.page-title,figcaption{
-  font-family:Oswald,"Archivo Narrow","Arial Narrow",sans-serif;font-weight:400}
-
-/* ---------- header: fixed, 3vw margin/padding, title+nav grouped left ---------- */
-header{transition:transform .35s ease,opacity .35s ease;position:fixed;top:0;left:0;right:0;z-index:1100;display:flex;align-items:flex-start;
-       margin:0 3vw;padding:3vw 0;pointer-events:none}
-header a{pointer-events:auto;text-decoration:none}
-header .site-title{font-size:50px;line-height:50px;color:var(--ink);white-space:nowrap}
-header .info-link{font-size:36px;line-height:36px;color:rgba(0,0,0,.68);
-                  margin:7px 0 0 7px;transition:color .14s;white-space:nowrap}
-header .info-link:hover{color:rgba(0,0,0,.85)}
-header.hidden{transform:translateY(-30px);opacity:0;pointer-events:none}
-#menu-btn{display:none;flex:0 0 24px;background:none;border:0;cursor:pointer;padding:6px 0;
-          width:24px;flex-direction:column;gap:5px;pointer-events:auto}
-#menu-btn span{display:block;height:2px;background:rgba(0,0,0,.68)}
-#mobile-menu{display:none;position:fixed;inset:0;background:rgba(17,17,17,.92);
-             z-index:1050;align-items:center;justify-content:center}
-#mobile-menu.open{display:flex}
-#mobile-menu a{font-family:Oswald,"Arial Narrow",sans-serif;font-size:30px;
-               color:#fff;text-decoration:none}
-#mobile-menu .close{position:absolute;top:8px;left:12px;background:none;border:0;
-                    font-size:34px;color:#fff;cursor:pointer;line-height:1}
-
-/* ---------- hero / index nav ---------- */
-.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#000}
-.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.hero .slide.active{opacity:1}
-.hero .slide img{width:100%;height:100%;object-fit:cover;display:block}
-.index-nav{position:absolute;left:13.5vw;top:50%;transform:translateY(-50%);
-           z-index:5;display:flex;flex-direction:column}
-.index-nav a{font-size:8.333vw;line-height:1;letter-spacing:-.02em;color:#fff;
-             text-decoration:none;padding:.3vw 0}
-.index-nav a.active{color:var(--pale)}
-
-/* ---------- title card overlay (gallery + info) ---------- */
-.title-card{position:fixed;inset:0;z-index:220;pointer-events:none}
-.title-card-overlay{position:absolute;inset:0;background:var(--teal);opacity:.6}
-.title-card.info-card .title-card-overlay{background:#fff;opacity:.9}
-.page-title{position:absolute;left:13.5vw;top:40.5%;width:73.5%;
-            font-size:8.333vw;line-height:1.3;letter-spacing:-.02em;color:#fff}
-.title-card.info-card .page-title{color:rgba(0,0,0,.85)}
-
-/* ---------- gallery grid: 2 cols, uniform cropped cells, no gaps ---------- */
-.gallery{display:grid;grid-template-columns:1fr 1fr}
-figure.item,.video-wrap{position:relative;overflow:hidden;line-height:0;background:#000}
-body.film figure.item,body.film .video-wrap{aspect-ratio:720/403}
-body.web figure.item,body.web .video-wrap{aspect-ratio:720/410}
-body.theatre figure.item,body.theatre .video-wrap{aspect-ratio:720/455}
-figure.item img{width:100%;height:100%;object-fit:cover;display:block}
-.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-/* captioned cells: teal wash + white DIN caption, single "Title | credits" */
-figure.item:has(figcaption)::after{content:"";position:absolute;inset:0;
-  background:var(--teal);opacity:.6;z-index:1}
-figcaption{position:absolute;z-index:2;top:50%;transform:translateY(-50%);
-  left:8%;width:62%;color:#fff;font-size:2.604vw;line-height:1;text-align:left}
-figcaption .cap-title{display:inline}
-figcaption .cap-title::after{content:" | "}
-figcaption br{display:none}
-
-/* ---------- info page ---------- */
-.info-main{padding:208px 7vw 90px;color:var(--body-text)}
-.info-grid{display:grid;grid-template-columns:48.6% 31.5%;justify-content:space-between}
-.kicker{font-size:16px;line-height:1.9;margin-bottom:27px}
-.info-main h2{font-size:45px;line-height:1.4;color:var(--ink);margin-bottom:34px}
-.info-main h2 a{text-decoration:none}
-.info-main h2 a:hover{text-decoration:underline}
-.info-main p{margin-bottom:27px}
-.info-main .follow{margin-bottom:20px}
-.inquiries{margin-top:70px;max-width:640px}
-.info-main .inquiries-title{font-size:90px;line-height:1;color:var(--ink);margin-bottom:20px}
-form{margin-top:10px}
-form label{display:block;font-size:15px;margin:18px 0 6px}
-form input,form textarea{width:100%;padding:15px;border:0;background:#fff;
-  font:inherit;font-weight:400;font-size:15px;color:#000;line-height:normal}
-form input::placeholder{color:#999}
-.info-right form input{width:250px;max-width:100%;display:block}
-.info-right form button{border-radius:999px}
-form button{margin-top:20px;background:#272727;color:#fff;border:0;
-  padding:15px 37.5px;font:inherit;font-weight:400;font-size:15px;cursor:pointer;
-  letter-spacing:.02em}
-form button:hover{background:#000}
-.name-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-
-/* ---------- breakpoints (original caps type at ~880px, mobile nav ~640px) ---------- */
-@media(max-width:880px){
-  .index-nav a{font-size:55px}
-  .page-title{font-size:55px}
-  figcaption{font-size:23px}
-  .info-main h2{font-size:35px}
-  .info-main .inquiries-title{font-size:55px}
-}
-@media(max-width:640px){
-  header{margin:0 3vw;padding:3vw 0;align-items:flex-start}
-  #menu-btn{display:flex;margin:16px 6px 0 0}
-  header .info-link{display:none}
-  .index-nav{left:13.5vw}
-  .page-title{left:13.5vw;top:45%;width:84%}
-  .gallery{grid-template-columns:1fr}
-  figcaption{left:4%;width:91%}
-  .info-main{padding:110px 7vw 70px}
-  .info-grid{display:block}
-  .info-right{margin-top:60px}
-}
-
-/* video facade: thumbnail + play button like original, iframe loads on click */
-.video-facade{position:absolute;inset:0;cursor:pointer;background:#000}
-.video-facade img{width:100%;height:100%;object-fit:cover;display:block}
-.video-facade .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:64px;height:64px;border:2px solid rgba(255,255,255,.85);border-radius:50%}
-.video-facade .play::after{content:"";position:absolute;top:50%;left:54%;
-  transform:translate(-50%,-50%);border-style:solid;border-width:11px 0 11px 18px;
-  border-color:transparent transparent transparent rgba(255,255,255,.9)}
+/* Brooke Banning — redesign. One stylesheet, system fonts, no build step. */
+:root{--ink:#16262e;--muted:#5a6b72;--cyan:#00b8c4;--cyan-dark:#007e87;--bg:#fbfbf9;--line:#e3e8e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:400 1.0625rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--cyan-dark)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between;
+ padding:1.25rem clamp(1.25rem,5vw,4rem);border-bottom:3px solid var(--cyan)}
+.brand{font-size:1.5rem;font-weight:800;letter-spacing:.02em;color:var(--ink);text-decoration:none;text-transform:uppercase}
+header nav{display:flex;flex-wrap:wrap;gap:1.5rem}
+header nav a{color:var(--ink);text-decoration:none;font-weight:600}
+header nav a:hover,header nav a[aria-current]{color:var(--cyan-dark);text-decoration:underline;text-underline-offset:.35em}
+main{max-width:1200px;margin:0 auto;padding:clamp(1.5rem,5vw,4rem) clamp(1.25rem,5vw,4rem)}
+h1{font-size:clamp(2.75rem,8vw,5.5rem);line-height:1.02;margin:0 0 1rem;letter-spacing:-.02em;text-transform:uppercase}
+h2{font-size:1.5rem;margin:2rem 0 .75rem}
+.kicker{color:var(--cyan-dark);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin:0 0 1rem}
+.lede{font-size:1.25rem;color:var(--muted);max-width:42rem}
+blockquote{margin:2rem 0;padding-left:1.25rem;border-left:4px solid var(--cyan);
+ font-size:clamp(1.4rem,3vw,2rem);line-height:1.3;font-weight:600;max-width:48rem}
+blockquote cite{display:block;margin-top:.5rem;font-size:1rem;font-weight:400;color:var(--muted);font-style:normal}
+.hero{padding:clamp(1rem,4vw,3rem) 0 1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2rem}
+.card{text-decoration:none;color:var(--ink)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px}
+.card:hover img{outline:3px solid var(--cyan)}
+.card-title{display:block;font-size:2rem;font-weight:800;text-transform:uppercase;margin-top:.75rem}
+.card-sub{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;margin-top:2rem}
+figure{margin:0}
+.grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:6px;background:var(--line)}
+figcaption{padding:.6rem .1rem 0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.cap-title{color:var(--ink);font-weight:700;font-size:1.1rem}
+.facade{position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer;display:block}
+.facade img{width:100%}
+.facade span{position:absolute;inset:0;display:grid;place-items:center;font-size:3.5rem;color:#fff;
+ text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.video iframe{width:100%;aspect-ratio:16/10;border:0;border-radius:6px;display:block}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:3rem}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+article p{max-width:44rem}
+.contact{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;max-width:44rem}
+label{display:block;font-weight:600;margin-bottom:.3rem}
+input,textarea{width:100%;padding:.7rem .8rem;border:1px solid #b9c4c0;border-radius:6px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.row p{margin:0}
+button[type=submit]{background:var(--cyan-dark);color:#fff;border:0;border-radius:999px;
+ padding:.8rem 2rem;font:inherit;font-weight:700;cursor:pointer}
+button[type=submit]:hover{background:var(--ink)}
+aside form input{margin-bottom:.75rem}
+footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;
+ padding:1.5rem clamp(1.25rem,5vw,4rem);border-top:1px solid var(--line);color:var(--muted)}
+footer p{margin:0}
