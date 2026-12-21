@@ -11,20 +11,22 @@
 </head>
 <body class="info">
 <header>
-  <button id="menu-btn" aria-label="Menu">&#9776;</button>
-  <a href="../">Brooke Banning</a>
+  <button id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <a class="site-title" href="../">Brooke Banning&nbsp;|</a>
   <a class="info-link" href="./">Info + Contact</a>
 </header>
 <nav id="mobile-menu">
   <button class="close" aria-label="Close">&times;</button>
   <a href="./">Info + Contact</a>
 </nav>
+<div class="title-card info-card"><div class="title-card-overlay"></div><h1 class="page-title">Info + Contact</h1></div>
 <main class="info-main">
-  <h1>Info + Contact</h1>
 
-  <h2>&mdash; About</h2>
-  <p class="quote">Brooke Banning has a thing for twists, turns and revelations&hellip;<br>
-  - Mike Anderson, Mooney on Theatre</p>
+  <div class="info-grid">
+  <div class="info-left">
+  <p class="kicker">&mdash; &nbsp;About</p>
+  <h2 class="quote">Brooke Banning has a thing for twists, turns and revelations&hellip;</h2>
+  <h2 class="quote">- Mike Anderson, Mooney on Theatre</h2>
 
   <p>Brooke Banning is a Toronto-based screenwriter, playwright, producer and director. She was a 2018 resident in the Norman Jewison Film Program at the Canadian Film Centre. Brooke&rsquo;s short film <em>Christina</em> (2023) screened across Canada (Regina International Film Festival, Hamilton Film Festival, Toronto Short Film Festival, Cyrus International Film Festival), the United States (Slamdance Film Festival, Los Angeles Diversity Film Festival) and in Europe (Extraordinary Film Festival), receiving the award for best short at the Cyrus International Film Festival and best performance at the Los Angeles Diversity Film Festival for Kimberly Weir&rsquo;s performance in the titular roll.</p>
 
@@ -44,21 +46,23 @@
 
   <p>Currently in development: <em>Child</em> (feature film shortlisted for TIFF-Micki Moore Residency 2021)</p>
 
-  <h2>&mdash; Follow</h2>
-  <p class="follow">
-    <a href="https://www.instagram.com/brooookie_b">Instagram</a>
-    <a href="https://twitter.com/brooookie_b">Twitter</a>
-  </p>
+  </div>
+  <div class="info-right">
+  <p class="kicker">&mdash; &nbsp;Follow</p>
+  <h2 class="follow"><a href="https://www.instagram.com/brooookie_b">Instagram</a><br>
+    <a href="https://twitter.com/brooookie_b">Twitter</a></h2>
 
   <!-- Newsletter form: replace REPLACE_ME with a real Formspree form ID (see README) -->
   <form action="https://formspree.io/f/REPLACE_ME" method="POST">
-    <label for="newsletter-email">Email Address</label>
     <input id="newsletter-email" type="email" name="email" placeholder="Email Address" required>
-    <button type="submit">Sign Up</button>
+    <button type="submit">SIGN UP</button>
   </form>
 
-  <h2>General Inquiries</h2>
-  <p>&mdash; I&rsquo;d love to hear from you</p>
+  </div>
+  </div>
+  <div class="inquiries">
+  <h2 class="inquiries-title">General Inquiries</h2>
+  <p class="kicker">&mdash; &nbsp;I&rsquo;d love to hear from you</p>
 
   <!-- Contact form: replace REPLACE_ME with a real Formspree form ID (see README) -->
   <form action="https://formspree.io/f/REPLACE_ME" method="POST">
@@ -75,6 +79,7 @@
     <textarea id="contact-message" name="message" rows="6" required></textarea>
     <button type="submit">Submit</button>
   </form>
+  </div>
 </main>
 <script src="../main.js"></script>
 </body>
