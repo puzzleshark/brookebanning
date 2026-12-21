@@ -8,7 +8,8 @@ Plain HTML/CSS/JS, no build step. Hosted free on GitHub Pages.
 - `index.html` — homepage slideshow (Film / Web / Theatre)
 - `film/index.html`, `web/index.html`, `theatre/index.html` — galleries
 - `info-contact/index.html` — bio + contact/newsletter forms
-- `images/` — all site images (downloaded from Squarespace, Dec 2026). NOTE: they are stored as `.svg` files wrapping the original JPEG/PNG as base64, because the tool used to create this repo could only push text files. They display normally in browsers. To normalize them into plain .jpg/.png files, clone the repo, replace each `images/*.svg` with the decoded image (or copy from Sam's local `brookebanning-site/images/`), update the `.svg` references in the HTML, and push.
+- `images/` — all site images (downloaded from Squarespace, Dec 2026), plain .jpg/.png files.
+
 - `style.css`, `main.js` — shared styling and slideshow/menu behaviour
 
 ## Editing
